@@ -1139,7 +1139,9 @@ Bitte antworte auf Deutsch, praxisnah und ohne Snobismus. Wenn Informationen uns
       localStorage.setItem(TASTER_KEY, e.target.value.trim());
     });
 
-    if (state.wines.length === 0) {
+    const SEEDED_KEY = 'damm-testing-seeded-v1';
+    if (!localStorage.getItem(SEEDED_KEY) && state.wines.length === 0) {
+      localStorage.setItem(SEEDED_KEY, '1');
       state.wines = [
         {
           id: uid(), name: 'Hygge Rødvin', winery: 'Beispielweingut', year: '2022', type: 'Rotwein',
