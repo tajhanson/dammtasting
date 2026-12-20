@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a6a57"/>
+      <stop offset="100%" stop-color="#234539"/>
+    </linearGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b85c5c"/>
+      <stop offset="100%" stop-color="#7a2e2e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#f3d9a6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f3d9a6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="#c89b5c" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="256" cy="190" r="150" fill="url(#glow)"/>
+
+  <g fill="#c89b5c" opacity="0.9">
+    <circle cx="96" cy="96" r="3"/><circle cx="416" cy="96" r="3"/>
+    <circle cx="96" cy="416" r="3"/><circle cx="416" cy="416" r="3"/>
+    <circle cx="256" cy="72" r="2.5"/><circle cx="256" cy="440" r="2.5"/>
+    <circle cx="72" cy="256" r="2.5"/><circle cx="440" cy="256" r="2.5"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <path d="M176 150 L336 150 L318 270 C312 322 286 350 256 350 C226 350 200 322 194 270 Z"
+          fill="#f7f1e8" fill-opacity="0.18" stroke="#f7f1e8" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M199 235 L313 235 L307 272 C302 314 282 338 256 338 C230 338 210 314 205 272 Z"
+          fill="url(#wine)"/>
+    <path d="M210 248 C228 240 248 252 266 246 C284 240 296 244 304 248 L300 275 C296 306 280 326 256 326 C232 326 216 306 212 275 Z"
+          fill="#d07a72" fill-opacity="0.35"/>
+    <rect x="246" y="350" width="20" height="62" rx="6" fill="#f7f1e8" fill-opacity="0.92"/>
+    <ellipse cx="256" cy="418" rx="58" ry="14" fill="#f7f1e8" fill-opacity="0.92"/>
+    <ellipse cx="256" cy="414" rx="42" ry="7" fill="#d8d0c4" fill-opacity="0.55"/>
+    <path d="M188 165 L232 165" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(332 132)">
+    <path d="M24 0 L29.5 16.5 L47 16.5 L33 27 L38.5 43.5 L24 33 L9.5 43.5 L15 27 L1 16.5 L18.5 16.5 Z"
+          fill="#f2cf84"/>
+    <path d="M24 8 L27.5 18.5 L38.5 18.5 L29.5 25.2 L33 36 L24 29.2 L15 36 L18.5 25.2 L9.5 18.5 L20.5 18.5 Z"
+          fill="#ffeab8"/>
+  </g>
+
+  <g fill="#f3e6cf" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="256" y="472" font-size="44" font-weight="700" letter-spacing="6">DAMM</text>
+  </g>
+</svg>

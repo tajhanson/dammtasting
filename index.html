@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f5b4a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Damm-Testing">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Damm-Testing – Hyggelig Weintasting</title>
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --paper: #fffaf5;
+      --card: #fffdfb;
+      --ink: #2f2a25;
+      --muted: #6f6760;
+      --pine: #2f5b4a;
+      --pine-dark: #234539;
+      --pine-soft: #e8efeb;
+      --berry: #a44a4a;
+      --berry-soft: #f7eeee;
+      --gold: #c89b5c;
+      --gold-soft: #fbf3e6;
+      --line: #e7ddd3;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(47, 42, 37, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top right, rgba(200,155,92,0.12), transparent 320px),
+        radial-gradient(circle at left 120px, rgba(47,91,74,0.08), transparent 260px),
+        linear-gradient(180deg, #f2ebe3 0%, var(--bg) 260px);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.35;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      position: relative;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar .place {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,253,251,0.8);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(47,42,37,0.04);
+    }
+    .lights {
+      letter-spacing: 6px;
+      color: var(--gold);
+      font-size: 14px;
+      user-select: none;
+    }
+    header {
+      display: flex;
+      gap: 28px;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      padding: 26px 28px;
+      background: linear-gradient(180deg, rgba(255,253,251,0.95) 0%, rgba(251,246,240,0.95) 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pine);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #2a3f37;
+      line-height: 1.05;
+    }
+    h1 span { color: var(--berry); }
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      max-width: 700px;
+      line-height: 1.7;
+    }
+    .subtitle strong { color: #4f4a45; font-weight: 600; }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    button, .btn {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--pine);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--pine-dark); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover { background: #faf6f1; }
+    .btn-small {
+      padding: 7px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-danger {
+      background: #fff;
+      color: #a24a4a;
+      border: 1px solid #ecdcdc;
+    }
+    .btn-danger:hover { background: #fff8f8; }
+    .btn-gold {
+      background: var(--gold-soft);
+      color: #7a5a2a;
+      border: 1px solid #ecdcbc;
+      font-weight: 600;
+    }
+    .btn-gold:hover { background: #f8edd8; }
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 22px; }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 600;
+      color: #30423a;
+    }
+    .card .hint {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    label {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4f4741;
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #ddd2c7;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #9ab3a6;
+      box-shadow: 0 0 0 3px rgba(47, 91, 74, 0.08);
+    }
+    textarea { resize: vertical; min-height: 72px; }
+    .field { margin-bottom: 14px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .field-row { grid-template-columns: 1fr; } }
+    .stat {
+      background: rgba(255,253,251,0.92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--pine);
+      line-height: 1.1;
+    }
+    .stat-value.small { font-size: 18px; color: var(--ink); line-height: 1.3; }
+    .stat-value.berry { color: var(--berry); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; }
+    .filters {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .filters select, .filters input {
+      width: auto;
+      min-width: 160px;
+      padding: 9px 10px;
+    }
+    .wine-list { display: flex; flex-direction: column; gap: 16px; }
+    .wine-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .wine-top {
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      border-bottom: 1px solid #efe7df;
+      background: linear-gradient(180deg, #fffdfa 0%, #fbf6f1 100%);
+      flex-wrap: wrap;
+    }
+    .wine-name {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #2f3e38;
+    }
+    .wine-meta {
+      margin-top: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .score-badge {
+      background: linear-gradient(180deg, #3a6a57 0%, var(--pine) 100%);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      text-align: center;
+      min-width: 84px;
+      box-shadow: 0 4px 10px rgba(47,91,74,0.18);
+    }
+    .score-badge .num {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .score-badge .lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      margin-top: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wine-body { padding: 18px 20px; }
+    .ratings-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .ratings-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .ratings-grid { grid-template-columns: 1fr; } }
+    .rating-item label { margin-bottom: 6px; }
+    .range-row { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] {
+      padding: 0;
+      height: 6px;
+      border: none;
+      background: transparent;
+      accent-color: var(--pine);
+      cursor: pointer;
+    }
+    .range-val {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pine);
+      min-width: 22px;
+      text-align: right;
+    }
+    .notes-row {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 14px;
+      align-items: end;
+    }
+    @media (max-width: 700px) { .notes-row { grid-template-columns: 1fr; } }
+    .wine-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid #efe7df;
+    }
+    .taster-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .taster-tag strong { color: var(--ink); }
+    .empty {
+      padding: 42px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      border: 2px dashed #e6d9cc;
+      border-radius: 14px;
+      background: #fcf8f4;
+    }
+    .empty .big { font-size: 30px; margin-bottom: 8px; }
+    .ranking { margin-top: 22px; }
+    .ranking-list { list-style: none; padding: 0; margin: 0; }
+    .ranking-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #efe7df;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+    .ranking-list li:last-child { border-bottom: none; }
+    .rank-pos {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f2ebe4;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+    .ranking-list li:nth-child(1) .rank-pos { background: #f8ecd2; color: #9a6b1f; }
+    .ranking-list li:nth-child(2) .rank-pos { background: #eceef0; color: #666; }
+    .ranking-list li:nth-child(3) .rank-pos { background: #f3e3d9; color: #8a5a3a; }
+    .rank-name { display: flex; align-items: center; min-width: 0; }
+    .rank-name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-score { font-weight: 700; color: var(--pine); white-space: nowrap; }
+    .foot-note {
+      margin-top: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      color: #7f766e;
+      line-height: 1.6;
+    }
+    .divider {
+      height: 1px;
+      background: #efe7df;
+      margin: 18px 0;
+    }
+    .prompt-box {
+      background: #fbf8f4;
+      border: 1px solid #eadfce;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #4f4a45;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      min-height: 130px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      background: #f6f1eb;
+      color: #5a534d;
+      border: 1px solid #e8ddd0;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+    .chip:hover { background: #f1e9df; }
+    .ai-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .context-note {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--pine-soft);
+      border-radius: 10px;
+      color: #3f5a4f;
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2f3e38;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      color: #857c74;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      body::before { display: none; }
+      .card, .stat, .wine-card, header { box-shadow: none; }
+      .wrap { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="place">Silvester im Ferienhaus · Dänemark · hyggelig zusammen</div>
+      <div class="lights" aria-hidden="true">* * * * * * *</div>
+    </div>
+
+    <header>
+      <div>
+        <div class="eyebrow">Dänischer Ferienhaus-Abend</div>
+        <h1>Damm-<span>Testing</span></h1>
+        <p class="subtitle">Unser kleines Wein-Tasting über Silvester: <strong>in Dänemark gekauft, gemeinsam verkostet</strong> und bei Bedarf mit Hilfe von KI/LLM eingeordnet. Gemütlich, ehrlich und ganz ohne Schnickschnack.</p>
+      </div>
+      <div class="header-actions no-print">
+        <button class="btn-secondary" id="exportBtn">Zusammenfassung kopieren</button>
+        <button class="btn-secondary" id="resetBtn">Alles zurücksetzen</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Flaschen im Test</div>
+        <div class="stat-value" id="statWines">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Durchschnitt</div>
+        <div class="stat-value" id="statAvg">–</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Hyggeligster Favorit</div>
+        <div class="stat-value small" id="statFav">Noch keiner</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Stimmung</div>
+        <div class="stat-value small berry">Godt nytår</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="side">
+        <div class="card card-pad no-print" style="margin-bottom: 20px;">
+          <h2>Neue Flasche</h2>
+          <p class="hint">Was haben wir in Dänemark mitgebracht? Trage die Flasche ein, bevor wir probieren.</p>
+          <form id="wineForm">
+            <div class="field">
+              <label for="wineName">Name des Weins *</label>
+              <input id="wineName" required placeholder="z. B. Rødvin fra SuperBrugsen">
+            </div>
+            <div class="field">
+              <label for="wineWinery">Weingut / Erzeuger</label>
+              <input id="wineWinery" placeholder="z. B. Weingut / Abfüller">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="wineYear">Jahrgang</label>
+                <input id="wineYear" placeholder="2022" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="wineType">Art</label>
+                <select id="wineType">
+                  <option value="Weißwein">Weißwein</option>
+                  <option value="Rotwein">Rotwein</option>
+                  <option value="Rosé">Rosé</option>
+                  <option value="Schaumwein">Schaumwein</option>
+                  <option value="Orange">Orange</option>
+                  <option value="Dessertwein">Dessertwein</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="wineGrape">Rebsorte</label>
+                <input id="wineGrape" placeholder="z. B. Pinot Noir">
+              </div>
+              <div class="field">
+                <label for="winePrice">Preis (DKK/€)</label>
+                <input id="winePrice" placeholder="z. B. 89 DKK">
+              </div>
+            </div>
+            <div class="field">
+              <label for="wineShop">Gekauft bei (optional)</label>
+              <input id="wineShop" placeholder="z. B. Meny, Føtex, SuperBrugsen, Weinhändler">
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Flasche hinzufügen</button>
+          </form>
+        </div>
+
+        <div class="card card-pad" style="margin-bottom: 20px;">
+          <h2>Runde</h2>
+          <p class="hint">Wer probiert gerade? Der Name wird bei Bewertungen gespeichert.</p>
+          <div class="field" style="margin-bottom:0;">
+            <label for="tasterName">Dein Name</label>
+            <input id="tasterName" placeholder="z. B. Anna">
+          </div>
+          <p class="foot-note">Tipp: Am selben Gerät einfach den Namen wechseln und dann bewerten.</p>
+        </div>
+
+        <div class="card card-pad no-print" style="margin-bottom: 20px;">
+          <h2>KI-Sommelier</h2>
+          <p class="hint">Nutze eine KI/LLM (z. B. ChatGPT) für Hintergrundwissen, Speiseempfehlungen oder eine Einschätzung zu einer Flasche.</p>
+          <div class="chip-row">
+            <button type="button" class="chip" data-prompt="Was kann ich zu diesem Wein erwarten? Bitte Stil, typische Aromen, Trinktemperatur und ob er zu unserem gemütlichen Silvesterabend im Ferienhaus passt.">Was erwarten?</button>
+            <button type="button" class="chip" data-prompt="Wozu passt dieser Wein am besten? Bitte einfache Speiseempfehlungen für einen Ferienhaus-Abend.">Food-Pairing</button>
+            <button type="button" class="chip" data-prompt="Erkläre diesen Wein in einfachen Worten für ein lockeres Tasting mit Freunden.">Einfach erklären</button>
+            <button type="button" class="chip" data-prompt="Wie schneidet dieser Wein typischerweise fürs Preis-Leistungs-Verhältnis ab und worauf sollte man beim Tasting achten?">Preis-Leistung</button>
+          </div>
+          <div class="field">
+            <label for="aiWineSelect">Flasche für die Anfrage</label>
+            <select id="aiWineSelect"></select>
+          </div>
+          <div class="field">
+            <label for="aiQuestion">Deine Frage an die KI</label>
+            <textarea id="aiQuestion" placeholder="z. B. Was können wir zu diesem Wein erwarten?"></textarea>
+          </div>
+          <div class="prompt-box" id="promptPreview">Wähle eine Flasche und eine Frage, dann erscheint hier ein fertiger Prompt zum Kopieren.</div>
+          <div class="ai-actions">
+            <button type="button" class="btn-gold" id="copyPromptBtn">Prompt kopieren</button>
+            <button type="button" class="btn-secondary" id="clearPromptBtn">Frage leeren</button>
+          </div>
+          <div class="context-note">Der Prompt enthält die Flaschendetails aus deiner Liste. Kopiere ihn in deine Lieblings-KI. So bleibt die App offline, aber ihr habt trotzdem KI-Unterstützung.</div>
+        </div>
+
+        <div class="card card-pad ranking" id="rankingCard">
+          <h2>Ranking</h2>
+          <p class="hint">Die Favoriten des Abends, sortiert nach Bewertung.</p>
+          <ul class="ranking-list" id="rankingList"></ul>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="card card-pad">
+          <div class="section-head">
+            <div>
+              <h2>Verkostung</h2>
+              <p class="hint" style="margin:0;">Bewerte jede Flasche von 1 (naja) bis 10 (fantastisk).</p>
+            </div>
+            <div class="filters no-print">
+              <input id="searchInput" placeholder="Flasche suchen...">
+              <select id="sortSelect">
+                <option value="newest">Neueste zuerst</option>
+                <option value="score">Beste Bewertung</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="wine-list" id="wineList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Damm-Testing · hyggelig Weinabend · lokal gespeichert im Browser</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'damm-testing-v1';
+    const TASTER_KEY = 'damm-testing-taster-v1';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { wines: [] };
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.wines)) return { wines: [] };
+        return parsed;
+      } catch {
+        return { wines: [] };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function averageScore(wine) {
+      const vals = [wine.appearance, wine.aroma, wine.taste, wine.finish, wine.overall]
+        .map(Number)
+        .filter(v => Number.isFinite(v) && v > 0);
+      if (!vals.length) return 0;
+      return vals.reduce((a, b) => a + b, 0) / vals.length;
+    }
+
+    function formatScore(n) {
+      if (!n) return '–';
+      return n.toFixed(1).replace('.', ',');
+    }
+
+    function getTaster() {
+      return document.getElementById('tasterName').value.trim();
+    }
+
+    function wineMetaLine(wine) {
+      const parts = [];
+      if (wine.winery) parts.push(escapeHtml(wine.winery));
+      if (wine.grape) parts.push(escapeHtml(wine.grape));
+      if (wine.year) parts.push(escapeHtml(wine.year));
+      if (wine.price) parts.push(escapeHtml(wine.price));
+      if (wine.shop) parts.push('gekauft bei ' + escapeHtml(wine.shop));
+      return parts.join(' · ');
+    }
+
+    function renderStats() {
+      const wines = state.wines;
+      document.getElementById('statWines').textContent = wines.length;
+      const scored = wines.map(averageScore).filter(s => s > 0);
+      document.getElementById('statAvg').textContent = scored.length
+        ? formatScore(scored.reduce((a,b) => a+b, 0) / scored.length) + ' / 10'
+        : '–';
+      const best = [...wines].map(w => ({ w, s: averageScore(w) })).filter(x => x.s > 0).sort((a,b) => b.s - a.s)[0];
+      document.getElementById('statFav').textContent = best ? best.w.name : 'Noch keiner';
+    }
+
+    function renderRanking() {
+      const list = document.getElementById('rankingList');
+      const ranked = [...state.wines]
+        .map(w => ({ wine: w, score: averageScore(w) }))
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score);
+      if (!ranked.length) {
+        list.innerHTML = '<li style="color:#7a7370;justify-content:flex-start;">Noch keine Bewertungen. Skål, wenn es soweit ist.</li>';
+        return;
+      }
+      list.innerHTML = ranked.map((item, i) => `
+        <li>
+          <div class="rank-name">
+            <span class="rank-pos">${i + 1}</span>
+            <span title="${escapeHtml(item.wine.name)}">${escapeHtml(item.wine.name)}</span>
+          </div>
+          <div class="rank-score">${formatScore(item.score)} / 10</div>
+        </li>
+      `).join('');
+    }
+
+    function getFilteredWines() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+      let wines = [...state.wines];
+      if (q) {
+        wines = wines.filter(w =>
+          [w.name, w.winery, w.grape, w.year, w.type, w.notes, w.taster, w.shop, w.price]
+            .join(' ')
+            .toLowerCase()
+            .includes(q)
+        );
+      }
+      if (sort === 'score') {
+        wines.sort((a, b) => averageScore(b) - averageScore(a) || b.createdAt - a.createdAt);
+      } else if (sort === 'name') {
+        wines.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+      } else {
+        wines.sort((a, b) => b.createdAt - a.createdAt);
+      }
+      return wines;
+    }
+
+    function ratingControl(wine, key, label) {
+      const val = Number(wine[key]) || 5;
+      return `
+        <div class="rating-item">
+          <label for="${key}-${wine.id}">${label}</label>
+          <div class="range-row">
+            <input type="range" min="1" max="10" value="${val}" id="${key}-${wine.id}" data-id="${wine.id}" data-key="${key}">
+            <span class="range-val" id="val-${key}-${wine.id}">${val}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWines() {
+      const container = document.getElementById('wineList');
+      const wines = getFilteredWines();
+      if (!wines.length) {
+        const hasAny = state.wines.length > 0;
+        container.innerHTML = `
+          <div class="empty">
+            <div class="big">🍷</div>
+            <div>${hasAny ? 'Keine Flaschen passen zur Suche.' : 'Noch keine Flaschen angelegt. Füge links eure dänische Beute hinzu.'}</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = wines.map(wine => {
+        const avg = averageScore(wine);
+        const meta = wineMetaLine(wine);
+        return `
+          <article class="wine-card" data-card="${wine.id}">
+            <div class="wine-top">
+              <div>
+                <h3 class="wine-name">${escapeHtml(wine.name)}</h3>
+                <div class="wine-meta">
+                  <span class="badge">${escapeHtml(wine.type || 'Wein')}</span>
+                  ${meta ? `<span>${meta}</span>` : '<span>Noch keine Details</span>'}
+                </div>
+              </div>
+              <div class="score-badge" title="Durchschnitt aus allen Kategorien">
+                <div class="num" id="avg-${wine.id}">${formatScore(avg)}</div>
+                <div class="lbl">Punkte</div>
+              </div>
+            </div>
+            <div class="wine-body">
+              <div class="ratings-grid">
+                ${ratingControl(wine, 'appearance', 'Aussehen')}
+                ${ratingControl(wine, 'aroma', 'Duft')}
+                ${ratingControl(wine, 'taste', 'Geschmack')}
+                ${ratingControl(wine, 'finish', 'Abgang')}
+                ${ratingControl(wine, 'overall', 'Gesamt')}
+              </div>
+              <div class="notes-row">
+                <div>
+                  <label for="notes-${wine.id}">Notizen</label>
+                  <textarea id="notes-${wine.id}" data-id="${wine.id}" data-notes="1" placeholder="Aromen, Eindruck, passt zu Käse, hyggelig oder nicht...">${escapeHtml(wine.notes || '')}</textarea>
+                </div>
+                <div>
+                  <label for="taster-${wine.id}">Bewertet von</label>
+                  <input id="taster-${wine.id}" data-id="${wine.id}" data-taster="1" value="${escapeHtml(wine.taster || '')}" placeholder="Name">
+                </div>
+              </div>
+              <div class="wine-actions">
+                <div class="taster-tag">${wine.taster ? `Zuletzt bewertet von <strong>${escapeHtml(wine.taster)}</strong>` : 'Noch keine Person eingetragen'}</div>
+                <div class="no-print">
+                  <button class="btn-secondary btn-small" data-action="ask-ai" data-id="${wine.id}">Für KI übernehmen</button>
+                  <button class="btn-secondary btn-small" data-action="duplicate" data-id="${wine.id}">Duplizieren</button>
+                  <button class="btn-danger btn-small" data-action="delete" data-id="${wine.id}">Entfernen</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAiWineSelect() {
+      const select = document.getElementById('aiWineSelect');
+      const current = select.value;
+      if (!state.wines.length) {
+        select.innerHTML = '<option value="">Erst eine Flasche anlegen</option>';
+        renderPromptPreview();
+        return;
+      }
+      select.innerHTML = '<option value="">Flasche auswählen...</option>' + state.wines
+        .slice()
+        .sort((a,b) => b.createdAt - a.createdAt)
+        .map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`)
+        .join('');
+      if (current && state.wines.some(w => w.id === current)) select.value = current;
+      renderPromptPreview();
+    }
+
+    function selectedWineForAi() {
+      const id = document.getElementById('aiWineSelect').value;
+      return state.wines.find(w => w.id === id) || null;
+    }
+
+    function buildAiPrompt() {
+      const wine = selectedWineForAi();
+      const question = document.getElementById('aiQuestion').value.trim() || 'Was kannst du uns zu diesem Wein sagen?';
+      if (!wine) {
+        return 'Wähle eine Flasche und eine Frage, dann erscheint hier ein fertiger Prompt zum Kopieren.';
+      }
+      const details = [
+        `Name: ${wine.name}`,
+        wine.winery ? `Weingut/Erzeuger: ${wine.winery}` : null,
+        wine.type ? `Art: ${wine.type}` : null,
+        wine.grape ? `Rebsorte: ${wine.grape}` : null,
+        wine.year ? `Jahrgang: ${wine.year}` : null,
+        wine.price ? `Preis: ${wine.price}` : null,
+        wine.shop ? `Gekauft bei: ${wine.shop}` : null,
+        wine.notes ? `Unsere Notizen: ${wine.notes}` : null
+      ].filter(Boolean).join('\n');
+
+      return `Wir machen über Silvester ein gemütliches Wein-Tasting mit Freunden in einem Ferienhaus in Dänemark ("Damm-Testing"). Wir haben den Wein in Dänemark gekauft und möchten ihn gemeinsam einschätzen.
+
+Flasche:
+${details}
+
+Unsere Frage:
+${question}
+
+Bitte antworte auf Deutsch, praxisnah und ohne Snobismus. Wenn Informationen unsicher sind, sag das offen dazu.`;
+    }
+
+    function renderPromptPreview() {
+      document.getElementById('promptPreview').textContent = buildAiPrompt();
+    }
+
+    function render() {
+      renderStats();
+      renderRanking();
+      renderWines();
+      renderAiWineSelect();
+    }
+
+    function addWine(data) {
+      state.wines.push({
+        id: uid(),
+        name: data.name,
+        winery: data.winery,
+        year: data.year,
+        type: data.type,
+        grape: data.grape,
+        price: data.price,
+        shop: data.shop,
+        appearance: 5,
+        aroma: 5,
+        taste: 5,
+        finish: 5,
+        overall: 5,
+        notes: '',
+        taster: getTaster(),
+        createdAt: Date.now()
+      });
+      saveState();
+      render();
+    }
+
+    function updateWine(id, patch) {
+      const wine = state.wines.find(w => w.id === id);
+      if (!wine) return;
+      Object.assign(wine, patch);
+      saveState();
+      const avgEl = document.getElementById('avg-' + id);
+      if (avgEl) avgEl.textContent = formatScore(averageScore(wine));
+      renderStats();
+      renderRanking();
+      renderAiWineSelect();
+      const card = document.querySelector(`[data-card="${id}"] .taster-tag`);
+      if (card) {
+        card.innerHTML = wine.taster
+          ? `Zuletzt bewertet von <strong>${escapeHtml(wine.taster)}</strong>`
+          : 'Noch keine Person eingetragen';
+      }
+    }
+
+    function deleteWine(id) {
+      const wine = state.wines.find(w => w.id === id);
+      if (!wine) return;
+      if (!confirm(`"${wine.name}" wirklich entfernen?`)) return;
+      state.wines = state.wines.filter(w => w.id !== id);
+      saveState();
+      render();
+      showToast('Flasche entfernt.');
+    }
+
+    function duplicateWine(id) {
+      const wine = state.wines.find(w => w.id === id);
+      if (!wine) return;
+      const copy = { ...wine, id: uid(), name: wine.name + ' (Kopie)', createdAt: Date.now() };
+      state.wines.push(copy);
+      saveState();
+      render();
+      showToast('Flasche dupliziert.');
+    }
+
+    document.getElementById('wineForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('wineName').value.trim();
+      if (!name) return;
+      addWine({
+        name,
+        winery: document.getElementById('wineWinery').value.trim(),
+        year: document.getElementById('wineYear').value.trim(),
+        type: document.getElementById('wineType').value,
+        grape: document.getElementById('wineGrape').value.trim(),
+        price: document.getElementById('winePrice').value.trim(),
+        shop: document.getElementById('wineShop').value.trim()
+      });
+      e.target.reset();
+      document.getElementById('wineType').value = 'Weißwein';
+      document.getElementById('wineName').focus();
+      showToast('Flasche hinzugefügt.');
+    });
+
+    document.getElementById('wineList').addEventListener('input', (e) => {
+      const t = e.target;
+      const id = t.dataset.id;
+      if (!id) return;
+      if (t.dataset.key) {
+        const key = t.dataset.key;
+        const value = Number(t.value);
+        const out = document.getElementById(`val-${key}-${id}`);
+        if (out) out.textContent = value;
+        updateWine(id, { [key]: value, taster: getTaster() || state.wines.find(w=>w.id===id)?.taster || '' });
+      } else if (t.dataset.notes) {
+        updateWine(id, { notes: t.value });
+      } else if (t.dataset.taster) {
+        updateWine(id, { taster: t.value.trim() });
+      }
+    });
+
+    document.getElementById('wineList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.action === 'delete') deleteWine(id);
+      if (btn.dataset.action === 'duplicate') duplicateWine(id);
+      if (btn.dataset.action === 'ask-ai') {
+        document.getElementById('aiWineSelect').value = id;
+        renderPromptPreview();
+        document.getElementById('aiQuestion').focus();
+        showToast('Flasche für KI übernommen.');
+        document.querySelector('.prompt-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderWines);
+    document.getElementById('sortSelect').addEventListener('change', renderWines);
+    document.getElementById('aiWineSelect').addEventListener('change', renderPromptPreview);
+    document.getElementById('aiQuestion').addEventListener('input', renderPromptPreview);
+
+    document.querySelectorAll('[data-prompt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('aiQuestion').value = btn.dataset.prompt;
+        renderPromptPreview();
+      });
+    });
+
+    document.getElementById('copyPromptBtn').addEventListener('click', async () => {
+      const text = buildAiPrompt();
+      if (!selectedWineForAi()) { showToast('Bitte erst eine Flasche auswählen.'); return; }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('KI-Prompt kopiert.');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('KI-Prompt kopiert.');
+      }
+    });
+
+    document.getElementById('clearPromptBtn').addEventListener('click', () => {
+      document.getElementById('aiQuestion').value = '';
+      renderPromptPreview();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!state.wines.length) { showToast('Es gibt nichts zu löschen.'); return; }
+      if (!confirm('Wirklich alle Flaschen und Bewertungen löschen?')) return;
+      state = { wines: [] };
+      saveState();
+      render();
+      showToast('Alles zurückgesetzt.');
+    });
+
+    function buildSummary() {
+      const ranked = [...state.wines]
+        .map(w => ({ wine: w, score: averageScore(w) }))
+        .sort((a, b) => b.score - a.score);
+      if (!ranked.length) return 'Damm-Testing: Noch keine Flaschen eingetragen.';
+      const lines = [];
+      lines.push('Damm-Testing – hyggeliges Weintasting (Silvester in Dänemark)');
+      lines.push('');
+      ranked.forEach((item, i) => {
+        const w = item.wine;
+        const details = [w.winery, w.grape, w.year, w.price, w.shop ? 'gekauft bei ' + w.shop : ''].filter(Boolean).join(', ');
+        lines.push(`${i + 1}. ${w.name}${details ? ' (' + details + ')' : ''} – ${formatScore(item.score)}/10`);
+        lines.push(`   Aussehen ${w.appearance}/10 | Duft ${w.aroma}/10 | Geschmack ${w.taste}/10 | Abgang ${w.finish}/10 | Gesamt ${w.overall}/10`);
+        if (w.notes) lines.push(`   Notiz: ${w.notes}`);
+        if (w.taster) lines.push(`   Bewertet von: ${w.taster}`);
+      });
+      const avg = ranked.filter(x => x.score > 0).reduce((a, x) => a + x.score, 0) / ranked.filter(x => x.score > 0).length;
+      lines.push('');
+      lines.push(`Durchschnitt: ${formatScore(avg)}/10`);
+      lines.push(`Favorit: ${ranked[0].wine.name}`);
+      return lines.join('\n');
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', async () => {
+      const text = buildSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Zusammenfassung kopiert.');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Zusammenfassung kopiert.');
+      }
+    });
+
+    const savedTaster = localStorage.getItem(TASTER_KEY);
+    if (savedTaster) document.getElementById('tasterName').value = savedTaster;
+    document.getElementById('tasterName').addEventListener('input', (e) => {
+      localStorage.setItem(TASTER_KEY, e.target.value.trim());
+    });
+
+    if (state.wines.length === 0) {
+      state.wines = [
+        {
+          id: uid(), name: 'Hygge Rødvin', winery: 'Beispielweingut', year: '2022', type: 'Rotwein',
+          grape: 'Merlot', price: '79 DKK', shop: 'Meny', appearance: 7, aroma: 7, taste: 7, finish: 6, overall: 7,
+          notes: 'Rund und weich, passt gut zum Kaminabend.', taster: '', createdAt: Date.now() - 2000
+        },
+        {
+          id: uid(), name: 'Nytårs Bobler', winery: 'Beispielkeller', year: 'NV', type: 'Schaumwein',
+          grape: 'Chardonnay', price: '99 DKK', shop: 'Føtex', appearance: 8, aroma: 7, taste: 8, finish: 7, overall: 8,
+          notes: 'Frisch und festlich – guter Start ins neue Jahr.', taster: '', createdAt: Date.now() - 1000
+        }
+      ];
+      saveState();
+    }
+
+    render();
+  </script>
+</body>
+</html>
